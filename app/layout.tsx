@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/content/site";
@@ -50,6 +49,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        {/* Standard gtag snippet as plain tags in <head>: Search Console's Analytics verification looks for it there. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');`,
+              }}
+            />
+          </>
+        )}
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -69,14 +79,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SmoothScroll />
         <Reveals />
-        {process.env.NODE_ENV === "production" && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
-            <Script id="ga" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');`}
-            </Script>
-          </>
-        )}
       </body>
     </html>
   );
