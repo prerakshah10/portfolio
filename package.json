@@ -8,7 +8,7 @@
     "build": "next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "check:todos": "node scripts/check-todos.mjs"
   },
