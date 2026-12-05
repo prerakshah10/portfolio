@@ -29,7 +29,7 @@ export const SITE = {
   /** Nav "available" dot. Built and styled; switch on when you want it. */
   availability: { enabled: false, label: "Open to new roles" },
 
-  gaId: "G-574CQ520DQ",
+  gaId: "G-MQQBYJ2JTG",
   googleSiteVerification: todo("Google Search Console verification code (optional)") as Maybe,
 } as const;
 
