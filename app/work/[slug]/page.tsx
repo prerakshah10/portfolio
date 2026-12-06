@@ -23,12 +23,23 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
+/** Fit a meta description in ~160 chars: cut at the last whole word and end with "…", never mid-word. */
+function clip(s: string, max = 160) {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:—-]+$/, "")}…`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
   return {
     title: p.title,
-    description: `${p.summary} Built with ${p.stack.join(", ")}. A project by ${SITE.name}.`.slice(0, 160),
+    description: clip(
+      [`${p.summary} Built with ${p.stack.join(", ")}. A project by ${SITE.name}.`, `${p.summary} Built with ${p.stack.join(", ")}.`].find(
+        (d) => d.length <= 160,
+      ) ?? `${p.summary} Built with ${p.stack.join(", ")}.`,
+    ),
     alternates: { canonical: "./" },
     openGraph: { type: "article", url: "./", title: `${p.title} — ${SITE.name}` },
   };

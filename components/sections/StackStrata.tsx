@@ -15,15 +15,17 @@ export function StackStrata() {
   const [auto, setAuto] = useState(true);
   const [paused, setPaused] = useState(false);
 
+  // The reveal wrapper keeps a fixed className: Reveals adds `.in` to it directly, and a
+  // React-managed className that changes (cycling/paused) would wipe that class and hide it.
   return (
+    <div className="min-w-0" data-rv>
     <div
-      className={cn("min-w-0", auto && "cycling", paused && "paused")}
+      className={cn(auto && "cycling", paused && "paused")}
       style={{ "--cycle": `${CYCLE}s` } as React.CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      data-rv
     >
       <div className="mono mb-3 flex justify-between gap-4 text-fg2">
         <span id="strata-label">Down the stack</span>
@@ -62,6 +64,7 @@ export function StackStrata() {
       <p id="strata-detail" aria-live="polite" className="min-h-[4.5rem] pt-5 text-[16px] text-fg2" style={{ marginLeft: (STRATA.length - 1) * 20 }}>
         <span key={active} className="block motion-safe:animate-[yr_.5s_var(--ease)]">{STRATA[active].detail}</span>
       </p>
+    </div>
     </div>
   );
 }
